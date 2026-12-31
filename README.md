@@ -72,12 +72,12 @@ Both versions separate timing from mistakes, because the two need different answ
 
 In Excel, a line is a timing item only when its reference appears nowhere on the other side. If the reference is found but the amount is different, the line goes into a separate "same reference, different amount" figure, which is the difference that will not clear on its own.
 
-The Python script does the same thing and adds two checks the workbook does not have:
+The Python script follows the same logic and prints every exception line by line, with a duplicate check on top:
 
 1. **Same reference first.** Two different cheques can be for the same amount, so a shared reference is the stronger evidence.
 2. **Then same amount, dates within five days.** A cheque normally clears within a few days, so this catches the timing items that have no useful reference.
 3. **Whatever is left over is an exception.** It is printed with its date, reference and amount so a person can look at it.
-4. **Then a duplicate check.** If an unmatched cash book line repeats a reference and amount that already matched, it is flagged as a possible double entry.
+4. **Then a duplicate check, in the Python version only.** If an unmatched cash book line repeats a reference and amount that already matched, it is flagged as a possible double entry.
 
 ## Limits
 
