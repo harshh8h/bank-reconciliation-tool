@@ -1,0 +1,10 @@
+date,reference,description,amount
+2027-01-04,INV2001,Harlow Ltd - invoice 2001,540.00
+2027-01-06,CHQ2001,Rent - January,-1000.00
+2027-01-09,INV2002,Dean and Sons - invoice 2002,720.00
+2027-01-12,CHQ2002,Bolt and Co - supplies,-310.00
+2027-01-15,CHQ2003,Wages - week 2,-1150.00
+2027-01-20,CHQ2004,Insurance premium,-288.00
+2027-01-20,CHQ2004,Insurance premium,-288.00
+2027-01-26,CHQ2005,Stationery - Office Stop,-88.00
+2027-01-28,DEP0128,Cash sales banked,415.00

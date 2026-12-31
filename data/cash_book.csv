@@ -1,0 +1,15 @@
+date,reference,description,amount
+2026-12-02,INV1041,Harlow Ltd - invoice 1041,1200.00
+2026-12-03,CHQ1001,Rent - December,-1000.00
+2026-12-05,INV1042,Dean and Sons - invoice 1042,860.50
+2026-12-07,CHQ1002,Bolt and Co - supplies,-420.00
+2026-12-09,INV1043,Patel Services - invoice 1043,445.00
+2026-12-11,CHQ1003,Wages - week 1,-1150.00
+2026-12-12,DEP1209,Cash sales banked,310.25
+2026-12-15,CHQ1004,Insurance premium,-288.00
+2026-12-16,INV1044,Harlow Ltd - invoice 1044,980.00
+2026-12-19,CHQ1005,Stationery - Office Stop,-96.40
+2026-12-22,CHQ1006,Alder Ltd - supplier,-735.00
+2026-12-23,INV1045,Corrin Ltd - invoice 1045,640.00
+2026-12-28,DEP1227,Cash sales banked,275.75
+2026-12-29,CHQ1007,Wages - week 2,-1150.00
