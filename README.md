@@ -32,7 +32,7 @@ docs/          a screenshot of the finished reconciliation
 
 ## Quick start
 
-Excel: open `excel/Bank_Reconciliation_Tool.xlsx`. The Cash Book and Bank Statement sheets have a column E that checks every line against the other side with `COUNTIFS`. The Reconciliation sheet adds both sides up with `SUMIF` and `SUMIFS`. Change any amount and the difference at the bottom changes with it.
+Excel: open `excel/Bank_Reconciliation_Tool.xlsx`. The Cash Book and Bank Statement sheets carry two checks per line: column E asks whether the other side has a line with the same reference and the same amount, and column F asks only about the reference. The Reconciliation sheet adds both sides up with `SUMIF` and `SUMIFS` and adjusts only for the lines that are on one side and nowhere on the other. Change any amount and the difference at the bottom changes with it; put it back and the difference goes away.
 
 Python:
 
@@ -68,6 +68,12 @@ The tool reports a difference of 90.00 and lists the duplicate as a separate exc
 
 ## How the matching works
 
+Both versions separate timing from mistakes, because the two need different answers: timing clears itself, a mistake needs correcting.
+
+In Excel, a line is a timing item only when its reference appears nowhere on the other side. If the reference is found but the amount is different, the line goes into a separate "same reference, different amount" figure, which is the difference that will not clear on its own.
+
+The Python script does the same thing and adds two checks the workbook does not have:
+
 1. **Same reference first.** Two different cheques can be for the same amount, so a shared reference is the stronger evidence.
 2. **Then same amount, dates within five days.** A cheque normally clears within a few days, so this catches the timing items that have no useful reference.
 3. **Whatever is left over is an exception.** It is printed with its date, reference and amount so a person can look at it.
@@ -79,6 +85,8 @@ The tool reports a difference of 90.00 and lists the duplicate as a separate exc
 - No partial payments or one payment covering several invoices.
 - It flags corrections, it does not post them. The judgement stays with the person doing the reconciliation.
 - The five day matching window is a judgement call. Too wide and it hides errors, too narrow and it flags good matches.
+- The Excel version does not look for duplicate entries. That check is in the Python script only.
+- Neither version tries to work out which account an entry should have gone to. It tells you what does not match, not why.
 
 ## What I took from building it
 
