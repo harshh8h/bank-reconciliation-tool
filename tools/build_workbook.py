@@ -90,7 +90,7 @@ def write_list_sheet(sheet, rows, columns, other_sheet):
             '=IF(COUNTIF({refs},${myref}{r})>0,"Yes","No")'
         ).format(refs=refs, myref=my_ref, r=r)
 
-    widths = {"A": 12, "B": 12, "C": 34, "D": 13, "E": 16, "F": 16}
+    widths = {"A": 12, "B": 14, "C": 38, "D": 14, "E": 20, "F": 22}
     for letter, width in widths.items():
         sheet.column_dimensions[letter].width = width
     sheet.freeze_panes = "A2"
@@ -217,6 +217,15 @@ def build():
 
     rec.column_dimensions["A"].width = 52
     rec.column_dimensions["B"].width = 18
+
+    # Print setup: landscape, one page wide, so the PDF and the screenshot in
+    # the README show a whole sheet instead of spilling columns onto extra pages.
+    for sheet in wb.worksheets:
+        sheet.page_setup.orientation = "landscape"
+        sheet.page_setup.fitToWidth = 1
+        sheet.page_setup.fitToHeight = 0
+        sheet.sheet_properties.pageSetUpPr.fitToPage = True
+    rec.page_setup.fitToHeight = 1
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     wb.save(OUT)
